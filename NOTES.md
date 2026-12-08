@@ -1,0 +1,4 @@
+- **What broke:** `min_years()` in `jobfeed/feed.py` took `nums[-1]` instead of `min()`, dropping `"0-2 yrs"` and `"1-3 years"` posts (e.g., `J068`). `normalize_city()` was case-sensitive before alias lookup, and `dedupe()` kept case/UTM-parameter duplicates.
+- **What changed:** Fixed `min_years()`, `normalize_city()`, and `dedupe()` in `jobfeed/feed.py` so all 3 tests in `tests/test_feed.py` pass untouched. Out of 325 rows in `data/jobs.json`, 25 duplicates were removed and 206 fresher jobs remain.
+- **Frontend:** Built a mobile-first `index.html` loading `data/jobs.json` with city filtering, keyword search, and newest-first sorting.
+- **Threw away:** Skipped the optional backend endpoint to focus on the frontend track, and skipped heavy JS frameworks in favor of fast, zero-build vanilla HTML/CSS/JS.
